@@ -1,0 +1,165 @@
+# Summary
+This page contains descriptions of what each table is, what they are for, what fields they contain and other relative information regarding the SQLite database.
+
+# Tables
+## Buses
+Buses table contains information about electrical buses (not public transport buses), including position information, load information, as well as which TAZ or sumo edge it should correspond to when doing integrated simulation.
+### ID
+Bus ID. Unique identifier, of integer type.
+Examples: `1`, `310`
+### joint_count
+(???) number of joints associated with this bus, of integer type.
+Examples: `1`, `2`
+### bus
+The name of the bus. 
+Examples: `udm106`, `udt1348lv`
+### long
+Longitude of the bus, of double type.
+Examples: `-79.83902327`, `-79.95929036`
+### lat
+Latitude of the bus, of double type.
+Examples: `-79.83902327`, `-79.95929036`
+### feeder
+Feeder names for this bus, of string type.
+Examples: `uhs15_1247--udt20824`, `ihs4_1247--idt1592`
+### substation
+Substation name for this bus, of string type.
+Examples: `uhs0_1247`, `uhs9_1247`
+### Active\_Load
+When active, the load on the bus, in kiloWatts, of double type.
+Examples: `2.82003`, `0`
+### Reactive\_Load
+When not active, the load of the bus, in kiloWatts, of double type.
+Examples: `0.569673678`, `0`
+### taz
+The TAZ number associated with this bus, of integer type.
+Examples: `16103001`, `10100001`
+### sumo\_edge
+The sumo edge id that this bus associate with, of string type.
+Examples: `840612371#4`, `609395455#1-AddedOnRampEdge`
+### type
+Type of this bus, of varchar type.
+Examples: `industrial`, `urban`
+
+## Manual\_Vehiclecount
+This table is supplemental to the "Parcels" tables as it provides the manual counts of number of vehicles in areas/districts where such data is not available. This is rather WIP as we should ultimately integrate this together with the parcel table.
+### ogc\_fid:
+(???) , of integer type
+Examples: `572`, `462`
+### siteadd
+Site address, of string type.
+Examples: `405 S MENDENHALL ST`, `3711 OAKWOOD DR`
+### parusedesc
+Description of this parcel, of string type.
+Examples: `APART`, `RESIDENTIAL`
+### parusedesc2
+Supplemental description of the parcel, of string type
+Examples: `03-GARDENAPT`, `74-RETIRMNT ASST LIV`
+### householdcount
+Number of households at this parcel, of integer type.
+Examples: `20`, `0`.
+(???) Note: -1 or -2 indicate that data is unavailable.
+### altpartno
+(???), of varchar type.
+Examples: `000001300000200012`, `000000760000400009`
+### old_count
+(???), of boolean type.
+Examples: `0`, `1`
+
+## Parcels
+Parcel data for the city. Note: Most of the fields are unused.
+### ogc_fid
+(???), of integer type.
+Examples: `1`, `10`
+### GEOMETRY
+binary geometry data of the parcel, of BLOB type.
+### altparno
+(???), of varchar type.
+Examples: `000000870000700006`, `000001670000100018`
+### parusedesc
+Description of this parcel, of varchar type.
+Examples: `APART`, `RESIDENTIAL`
+### parusedesc2
+Supplemental description of the parcel, of varchar type
+Examples: `03-GARDENAPT`, `74-RETIRMNT ASST LIV`
+### taz
+TAZ number that this parcel belongs to, of integer type.
+Examples: `16103001`, `10701001`
+### bus_id
+Bus id that this parcel is attached to, of integer type.
+Examples: `110727`, `123270`
+### sumo_edge
+sumo edge name that this parcel resides on, of string type.
+Examples: `335607394#6`, `-340750647#1`
+
+## Scenarios
+(???) Legacy table.
+
+## schedule_by_taz
+__WIP! WIP! WIP!__ Evacuation schedule for the entire city.
+### TAZ\_ID
+ID of the TAZ, of string type.
+__TODO__: convert this to integer type.
+### First\_departure\_time
+Departure time for this TAZ, of integer type.
+### Path
+Path vehicles should take to evacuate, of string type.
+__TODO__: This is currently in Jorge's graphical model, need to convert to city graph.
+
+## TAZ
+Traffic Analysis Zones. Contains the geometry of the TAZ, population, location and other details. Many of the fields are not used in the platform.
+### ogc_fid
+ID number of the TAZ. Note this is not the name of TAZ. of integer type.
+Examples: `0`, `1`.
+### GEOMETRY
+Geometric shape of this TAZ, of BLOB type, can be interpreted with Shapely.
+### Population
+Population in this TAZ, of integer type.
+Examples: `7682`, `256`
+### x
+(???) Longitude? __TODO__ Should rename.
+Examples: `-79.6877836512`
+### y
+(???) Latitude? __TODO__ Should rename.
+Examples: `36.1660255427`
+
+## Vehicles
+The vehicles table serves as a centralized place to store all data related to vehicles. It's generated with scripts. 
+### vehicle\_id
+Unique id for the vehicle.
+Examples: `1`, `1231`
+
+### taz
+TAZ that this vehicle initially belongs to, of integer type.
+Exmaples:
+### bus\_name
+Bus that this vehicle initially belongs to (and charges at, if electric), of string type.
+### ev\_threshold
+Threshold value that users use to generate scenarios with different EV penetration rates. If value specified above this threshold, then this vehicle becomes electric. Of integer type. __TODO__: convert to float type?
+Examples: `2`, `30`
+### charging\_start
+When does charging start for this vehicle, in minutes. of integer type.
+Examples: `-480`, `0`
+### charging\_end
+When does charging end for this vehicle, in minutes. of integer type.
+Examples: `0`, `480`
+### departure
+When does the vehicle depart, in minutes. of integer type.
+Examples: `1`, `481`
+
+## vehiclesperparcel
+### id
+ID for this entry, of integer type.
+Examples: `1`, `10`
+### parusedesc
+Description of this parcel, of string type.
+Examples: `APART`, `RESIDENTIAL`
+### parusedesc2
+Supplemental description of the parcel, of string type
+Examples: `03-GARDENAPT`, `74-RETIRMNT ASST LIV`
+### count
+Vehicle count for this parcel, of integer type.
+Examples: `1`, `14`
+### description
+Description for this parcel, of string type.
+Examples: `Empty lots, zoned for apartments`, `Utility`
