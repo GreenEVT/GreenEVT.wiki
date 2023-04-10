@@ -1,43 +1,55 @@
 # Summary
-This page contains descriptions of what each table is, what they are for, what fields they contain and other relative information regarding the SQLite database.
+This page contains descriptions of what each table is, what they are for, what fields they contain and other relative information regarding the SQLite database. For some tables, only relevant fields are described.
 
 # Tables
 ## Buses
-Buses table contains information about electrical buses (not public transport buses), including position information, load information, as well as which TAZ or sumo edge it should correspond to when doing integrated simulation.
-### ID
+Buses table contains information about electrical buses (not public transport buses :) ), including position information, load information, as well as which TAZ or sumo edge it should correspond to when doing integrated simulation.
+
+**ID** -
 Bus ID. Unique identifier, of integer type.
 Examples: `1`, `310`
-### joint_count
+
+**joint_count** -
 (???) number of joints associated with this bus, of integer type.
 Examples: `1`, `2`
-### bus
+
+**bus** -
 The name of the bus. 
 Examples: `udm106`, `udt1348lv`
-### long
+
+**long** -
 Longitude of the bus, of double type.
 Examples: `-79.83902327`, `-79.95929036`
-### lat
+
+**lat** -
 Latitude of the bus, of double type.
 Examples: `-79.83902327`, `-79.95929036`
-### feeder
+
+**feeder** -
 Feeder names for this bus, of string type.
 Examples: `uhs15_1247--udt20824`, `ihs4_1247--idt1592`
-### substation
+
+**substation** -
 Substation name for this bus, of string type.
 Examples: `uhs0_1247`, `uhs9_1247`
-### Active\_Load
-When active, the load on the bus, in kiloWatts, of double type.
+
+**Active\_Load** -
+The active load on the bus, in kiloWatts, of double type.
 Examples: `2.82003`, `0`
-### Reactive\_Load
-When not active, the load of the bus, in kiloWatts, of double type.
+
+**Reactive\_Load** -
+Th reactive load on the bus, in kiloWatts, of double type.
 Examples: `0.569673678`, `0`
-### taz
+
+**taz*** -
 The TAZ number associated with this bus, of integer type.
 Examples: `16103001`, `10100001`
-### sumo\_edge
+
+**sumo\_edge** -
 The sumo edge id that this bus associate with, of string type.
 Examples: `840612371#4`, `609395455#1-AddedOnRampEdge`
-### type
+
+**type** - 
 Type of this bus, of varchar type.
 Examples: `industrial`, `urban`
 
