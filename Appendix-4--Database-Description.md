@@ -95,33 +95,22 @@ Examples: `335607394#6`, `-340750647#1`
 ## Scenarios
 (???) Legacy table.
 
-## schedule_by_taz
-__WIP! WIP! WIP!__ Evacuation schedule for the entire city.
-### TAZ\_ID
-ID of the TAZ, of string type.
-__TODO__: convert this to integer type.
-### First\_departure\_time
-Departure time for this TAZ, of integer type.
-### Path
-Path vehicles should take to evacuate, of string type.
-__TODO__: This is currently in Jorge's graphical model, need to convert to city graph.
+
 
 ## TAZ
 Traffic Analysis Zones. Contains the geometry of the TAZ, population, location and other details. Many of the fields are not used in the platform.
 ### ogc_fid
 ID number of the TAZ. Note this is not the name of TAZ. of integer type.
 Examples: `0`, `1`.
+### tazce10
+The identification that is used for each TAZ, i.e., the name of the TAZ. 
+Example: `10100001`
 ### GEOMETRY
 Geometric shape of this TAZ, of BLOB type, can be interpreted with Shapely.
 ### Population
 Population in this TAZ, of integer type.
 Examples: `7682`, `256`
-### x
-(???) Longitude? __TODO__ Should rename.
-Examples: `-79.6877836512`
-### y
-(???) Latitude? __TODO__ Should rename.
-Examples: `36.1660255427`
+
 
 ## Vehicles
 The vehicles table serves as a centralized place to store all data related to vehicles. It's generated with scripts. 
