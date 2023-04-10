@@ -29,3 +29,7 @@ Estimating Number of Vehicles to Evacuate
 # Power Grid
 Description https://www.nrel.gov/grid/smart-ds.html
 Download https://egriddata.org/dataset/greensboro-synthetic-network
+
+
+# TAZ data
+Download https://www2.census.gov/geo/tiger/TIGER2010/TAZ/2010/ For North Carolina, the file is called  tl_2011_37_taz10.zip
