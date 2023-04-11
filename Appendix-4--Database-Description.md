@@ -2,7 +2,7 @@
 This page contains descriptions of what each table is, what they are for, what fields they contain and other relative information regarding the SQLite database. For some tables, only relevant fields are described.
 
 # Tables
-## Buses
+## buses
 Buses table contains information about electrical buses (not public transport buses :) ), including position information, load information, as well as which TAZ or sumo edge it should correspond to when doing integrated simulation.
 
 **ID** -
@@ -52,6 +52,26 @@ Examples: `840612371#4`, `609395455#1-AddedOnRampEdge`
 **type** - 
 Type of this bus, of varchar type.
 Examples: `industrial`, `urban`
+
+
+## ev_estimates
+Contains different predictions of EVs for each TAZ, used when generating scenarios.
+
+**taz** -
+The TAZ the estimate is for.
+Example: `10200001`
+
+**prediction** -
+Name of the prediction scenario.
+Examples: `base`, `medium`
+
+**year** -
+Which year the prediction is done for.
+Example: `2024`
+
+**fractionevs**
+The predicted fraction of EVs for the specific TAZ, prediction scenario, and year.
+Example: `0.0017`
 
 ## Manual\_Vehiclecount
 This table is supplemental to the "Parcels" tables as it provides the manual counts of number of vehicles in areas/districts where such data is not available. This is rather WIP as we should ultimately integrate this together with the parcel table.
