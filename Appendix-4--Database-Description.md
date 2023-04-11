@@ -73,30 +73,35 @@ Example: `2024`
 The predicted fraction of EVs for the specific TAZ, prediction scenario, and year.
 Example: `0.0017`
 
-## Manual\_Vehiclecount
-This table is supplemental to the "Parcels" tables as it provides the manual counts of number of vehicles in areas/districts where such data is not available. This is rather WIP as we should ultimately integrate this together with the parcel table.
-### ogc\_fid:
-(???) , of integer type
+## manual\_vehiclecount
+This table is supplemental to the "Parcels" tables as it provides the manual counts of the number of vehicles in areas/districts where such data is not available. The table also has parcel information since it was used with the manual counting web interface. 
+
+**ogc\_fid** -
+The same id as in the parcel table 
 Examples: `572`, `462`
-### siteadd
+
+**siteadd** -
 Site address, of string type.
 Examples: `405 S MENDENHALL ST`, `3711 OAKWOOD DR`
-### parusedesc
+
+**parusedesc** -
 Description of this parcel, of string type.
 Examples: `APART`, `RESIDENTIAL`
-### parusedesc2
+
+**parusedesc2** -
 Supplemental description of the parcel, of string type
 Examples: `03-GARDENAPT`, `74-RETIRMNT ASST LIV`
-### householdcount
+
+**householdcount** -
 Number of households at this parcel, of integer type.
 Examples: `20`, `0`.
 (???) Note: -1 or -2 indicate that data is unavailable.
-### altpartno
-(???), of varchar type.
-Examples: `000001300000200012`, `000000760000400009`
-### old_count
-(???), of boolean type.
-Examples: `0`, `1`
+
+**altpartno** - 
+Not used.
+
+**old_count** -
+Used during the counting, not used anymore.
 
 ## Parcels
 Parcel data for the city. Note: Most of the fields are unused.
