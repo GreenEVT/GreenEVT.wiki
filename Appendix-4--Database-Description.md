@@ -103,34 +103,38 @@ Not used.
 **old_count** -
 Used during the counting, not used anymore.
 
-## Parcels
+## parcels
 Parcel data for the city. Note: Most of the fields are unused.
-### ogc_fid
-(???), of integer type.
+
+**ogc_fid** -
+unique id of integer type.
 Examples: `1`, `10`
-### GEOMETRY
-binary geometry data of the parcel, of BLOB type.
-### altparno
-(???), of varchar type.
-Examples: `000000870000700006`, `000001670000100018`
-### parusedesc
+
+**GEOMETRY** -
+binary geometry data of the parcel, of BLOB type, data stored in the WKB format, can be read by shapely
+
+**parusedesc** -
 Description of this parcel, of varchar type.
 Examples: `APART`, `RESIDENTIAL`
-### parusedesc2
+
+**parusedesc2** -
 Supplemental description of the parcel, of varchar type
 Examples: `03-GARDENAPT`, `74-RETIRMNT ASST LIV`
-### taz
+
+**taz** -
 TAZ number that this parcel belongs to, of integer type.
 Examples: `16103001`, `10701001`
-### bus_id
+
+**bus_id** -
 Bus id that this parcel is attached to, of integer type.
 Examples: `110727`, `123270`
-### sumo_edge
+
+**sumo_edge** -
 sumo edge name that this parcel resides on, of string type.
 Examples: `335607394#6`, `-340750647#1`
 
-## Scenarios
-(???) Legacy table.
+## scenarios
+The different scenarios that have vehicles stored in the database.
 
 
 
